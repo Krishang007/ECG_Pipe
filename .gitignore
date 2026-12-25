@@ -1,0 +1,8 @@
+# LTspice simulation output files
+*.raw
+*.fft
+*.log
+*.net
+
+# Large exported transient data
+bpf_transient.txt
