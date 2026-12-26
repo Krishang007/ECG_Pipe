@@ -25,7 +25,7 @@ The 40 kΩ resistor is part of the low-pass feedback time constant. R1 sets the 
 
 ### Instrumentation amplifier
 
-`ina.asc` contains a three-op-amp instrumentation-amplifier topology. Its resistor ratios imply an idealized nominal differential gain near 647. The current source values apply a 1 mV differential DC input. The saved log only confirms that LTspice found an operating point. Gain accuracy, common-mode rejection, bandwidth, input range, noise, offset behavior, and output headroom have not yet been demonstrated.
+Both `analog/ina.asc` and the integrated `analog/AFE.asc` use a three-op-amp INA with a nominal gain of 4 V/V. The integrated test applies a 1 mV peak differential signal at 10 Hz with 60 Hz common-mode interference. See the [analog front-end progress report](analog/ANALOG_FRONT_END.md) for saved transient results, component values and remaining verification.
 
 ## Proposed signal path
 
@@ -63,7 +63,7 @@ The final outputs depend on the project requirements. R-peak detection and heart
 
 Run AC analysis for the complete filter and record gain and phase at the intended passband edges, 50/60 Hz, and frequencies above Nyquist. Run transient analysis using ECG-sized differential waveforms, electrode offsets, baseline drift, mains interference, and motion artifacts. Record clipping and recovery behavior.
 
-For the instrumentation amplifier, sweep differential input and common-mode input separately. Measure closed-loop gain, common-mode rejection, bandwidth, input-referred noise, output swing, and sensitivity to resistor mismatch. Revisit the approximately 647 gain after checking the expected electrode offset and ADC headroom.
+For the instrumentation amplifier, sweep differential input and common-mode input separately. Measure closed-loop gain, common-mode rejection, bandwidth, input-referred noise, output swing, and sensitivity to resistor mismatch. Revisit the 4 V/V gain after checking the expected electrode offset and ADC headroom.
 
 ### 2. Define the analog-to-digital boundary
 
