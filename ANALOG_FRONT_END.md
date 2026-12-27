@@ -4,9 +4,9 @@
 
 I built the ECG front end in LTspice in three steps. The integrated circuit produces **15.50 mV peak for a 1 mV peak differential input at 10 Hz** in the saved transient simulation. That agrees with the calculated gain at this frequency.
 
-1. I built a [three-op-amp instrumentation amplifier](ina.asc) with a gain of 4 V/V. Keeping the first-stage gain low limits the voltage swing caused by electrode DC offsets.
-2. I built a [standalone active band-pass filter](AF.asc) and used a three-tone input to exercise the response below the passband (0.05 Hz), inside it (10 Hz) and above it (500 Hz). This test used 1 V peak per tone.
-3. I connected both circuits in [AFE.asc](AFE.asc) and changed the stimulus to a millivolt-scale differential signal with common-mode interference. The prototype uses generic op-amps on ±15 V rails.
+1. I built a [three-op-amp instrumentation amplifier](analog/ina.asc) with a gain of 4 V/V. Keeping the first-stage gain low limits the voltage swing caused by electrode DC offsets.
+2. I built a [standalone active band-pass filter](analog/AF.asc) and used a three-tone input to exercise the response below the passband (0.05 Hz), inside it (10 Hz) and above it (500 Hz). This test used 1 V peak per tone.
+3. I connected both circuits in [AFE.asc](analog/AFE.asc) and changed the stimulus to a millivolt-scale differential signal with common-mode interference. The prototype uses generic op-amps on ±15 V rails.
 
 ```text
 VinP, VinN → INA → INA_Out → high-pass → HPF_Out → low-pass → Vout
@@ -143,7 +143,7 @@ The quoted corners belong to the individual stages. The combined band-pass filte
 
 ## Complete analog front-end transfer function
 
-For the polarity in [AFE.asc](AFE.asc), define $V_d = V_{\mathrm{inN}} - V_{\mathrm{inP}}$. Assume ideal op-amps, matched resistor ratios and a grounded reference. The two filter inversions cancel, so the complete differential gain is
+For the polarity in [AFE.asc](analog/AFE.asc), define $V_d = V_{\mathrm{inN}} - V_{\mathrm{inP}}$. Assume ideal op-amps, matched resistor ratios and a grounded reference. The two filter inversions cancel, so the complete differential gain is
 
 $$
 H_{\mathrm{AFE}}(s)

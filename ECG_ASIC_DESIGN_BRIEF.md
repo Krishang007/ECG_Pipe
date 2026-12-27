@@ -25,7 +25,7 @@ The 40 kΩ resistor is part of the low-pass feedback time constant. R1 sets the 
 
 ### Instrumentation amplifier
 
-Both `analog/ina.asc` and the integrated `analog/AFE.asc` use a three-op-amp INA with a nominal gain of 4 V/V. The integrated test applies a 1 mV peak differential signal at 10 Hz with 60 Hz common-mode interference. See the [analog front-end progress report](analog/ANALOG_FRONT_END.md) for saved transient results, component values and remaining verification.
+Both `analog/ina.asc` and the integrated `analog/AFE.asc` use a three-op-amp INA with a nominal gain of 4 V/V. The integrated test applies a 1 mV peak differential signal at 10 Hz with 60 Hz common-mode interference. See the [analog front-end progress report](ANALOG_FRONT_END.md) for saved transient results, component values and remaining verification.
 
 ## Proposed signal path
 
