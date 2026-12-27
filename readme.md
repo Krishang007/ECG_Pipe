@@ -53,7 +53,7 @@ At 500 samples/s, two peaks separated by 400 samples give an RR interval of 800 
 
 ## Project files
 
-- [ASIC design brief](ECG_ASIC_DESIGN_BRIEF.md) — system scope and design decisions
+
 - [Instrumentation amplifier](analog/ina.asc) and [active filter](analog/AF.asc) — standalone LTspice circuits
 - [Integrated front end](analog/AFE.asc) — transient test circuit
 - [Simulation screenshots](screenshots_analog/) — earlier LTspice plots
